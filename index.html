@@ -1,9 +1,729 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My Portfolio</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dhanusha Mannapperuma | Biotechnology Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#0a0c12; --paper:#f5f3ee; --cream:#ede9e0;
+  --moss:#2d4a3e; --sage:#4a7c6f; --mint:#7ec8b0;
+  --glow:#a8e6cf; --gold:#c9a84c;
+  --text:#1a1c24; --muted:#6b7280;
+  --border:rgba(45,74,62,0.12);
+  --card:rgba(255,255,255,0.72);
+  --shadow:0 4px 40px rgba(45,74,62,0.1);
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);color:var(--text);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  overflow-x:hidden;cursor:none;
+  width:100%;
+}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:10px;height:10px;background:var(--moss);border-radius:50%;
+  pointer-events:none;z-index:9999;transform:translate(-50%,-50%);
+  transition:width .3s,height .3s;mix-blend-mode:multiply;}
+#cur-r{position:fixed;width:38px;height:38px;border:1.5px solid var(--sage);border-radius:50%;
+  pointer-events:none;z-index:9998;transform:translate(-50%,-50%);
+  transition:width .3s,height .3s,opacity .3s;opacity:.55;}
+
+/* ── NAVBAR ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 5%;
+  background:rgba(245,243,238,0.88);
+  backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--border);
+  transition:padding .4s,box-shadow .4s;
+}
+nav.scrolled{padding:.75rem 5%;box-shadow:0 2px 24px rgba(45,74,62,0.07);}
+.nav-brand{
+  font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;
+  letter-spacing:.3px;color:var(--moss);
+  display:flex;align-items:center;gap:.6rem;
+}
+.nav-brand .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pdot 2s infinite;}
+@keyframes pdot{0%,100%{transform:scale(1);}50%{transform:scale(1.5);opacity:.6;}}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-size:.78rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;position:relative;transition:color .25s;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;
+  background:var(--moss);transition:width .3s;
+}
+.nav-links a:hover{color:var(--moss);}
+.nav-links a:hover::after{width:100%;}
+
+/* ── PAGE WRAPPER (full-width sections, centered content) ── */
+.page-section{width:100%;}
+.container{
+  width:100%;max-width:1160px;
+  margin:0 auto;
+  padding-left:5%;padding-right:5%;
+}
+
+/* ── HERO ── */
+#hero{
+  width:100%;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:8rem 5% 6rem;
+  position:relative;overflow:visible;
+  background:var(--paper);
+}
+.hero-blobs{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:0;}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.15;}
+.b1{width:560px;height:560px;background:var(--mint);top:-80px;right:-60px;animation:fl1 13s ease-in-out infinite;}
+.b2{width:380px;height:380px;background:var(--glow);bottom:-40px;left:5%;animation:fl2 17s ease-in-out infinite;}
+.b3{width:260px;height:260px;background:var(--gold);top:45%;right:22%;animation:fl1 11s 2s ease-in-out infinite reverse;}
+@keyframes fl1{0%,100%{transform:translate(0,0) scale(1);}40%{transform:translate(28px,-22px) scale(1.06);}70%{transform:translate(-18px,14px) scale(.96);}}
+@keyframes fl2{0%,100%{transform:translate(0,0);}50%{transform:translate(22px,-28px);}}
+.hero-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(45,74,62,.065) 1px,transparent 1px);
+  background-size:36px 36px;
+}
+
+/* Hero inner: two-col grid, properly centered */
+.hero-inner{
+  position:relative;z-index:1;
+  width:100%;max-width:1160px;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+  overflow:visible;
+}
+
+/* Hero left */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.4rem 1rem;border:1px solid rgba(45,74,62,.2);
+  border-radius:100px;font-size:.75rem;font-weight:500;
+  color:var(--sage);background:rgba(74,124,111,.06);
+  margin-bottom:1.8rem;
+  animation:fup .8s .2s both;
+}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--sage);animation:pdot 2s infinite;}
+.hero-name{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:clamp(2.2rem,3.8vw,4rem);
+  line-height:1.1;letter-spacing:-.5px;
+  color:var(--ink);margin-bottom:1.4rem;
+}
+.hero-name .l1{display:block;overflow:hidden;}
+.hero-name .l2{
+  display:block;overflow:hidden;
+  background:linear-gradient(135deg,var(--moss),var(--sage) 50%,var(--mint));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-name .l1 span{display:inline-block;animation:sup .9s .1s both ease;}
+.hero-name .l2 span{display:inline-block;animation:sup .9s .28s both ease;}
+@keyframes sup{from{transform:translateY(110%);}to{transform:translateY(0);}}
+@keyframes fup{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-bio{
+  font-size:1rem;color:var(--muted);line-height:1.85;
+  margin-bottom:2.2rem;max-width:440px;
+  animation:fup .8s .5s both;
+}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap;animation:fup .8s .65s both;}
+.btn{
+  padding:.8rem 1.8rem;border-radius:12px;
+  font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:500;
+  text-decoration:none;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.4rem;
+  transition:all .28s ease;position:relative;overflow:hidden;
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,.14);
+  transform:translateX(-100%);transition:transform .35s ease;
+}
+.btn:hover::before{transform:translateX(0);}
+.btn-moss{background:var(--moss);color:#fff;}
+.btn-moss:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(45,74,62,.3);}
+.btn-outline{background:transparent;color:var(--moss);border:1.5px solid var(--moss);}
+.btn-outline:hover{background:var(--moss);color:#fff;transform:translateY(-2px);}
+
+/* Hero right: photo */
+.hero-right{
+  display:flex;justify-content:center;align-items:center;
+  animation:fup .8s .38s both;
+  padding:40px 50px 40px 50px;
+}
+.photo-wrap{position:relative;width:300px;height:380px;flex-shrink:0;}
+.photo-wrap::before{
+  content:'';position:absolute;inset:-3px;z-index:0;
+  border-radius:36px 36px 110px 36px;
+  background:linear-gradient(135deg,var(--moss),var(--mint) 50%,var(--gold));
+  animation:spin-border 6s linear infinite;
+}
+@keyframes spin-border{0%{filter:hue-rotate(0deg);}100%{filter:hue-rotate(25deg);}}
+.photo-img-box{
+  position:absolute;inset:4px;z-index:1;
+  border-radius:33px 33px 107px 33px;
+  overflow:hidden;background:var(--cream);
+}
+.photo-img-box img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  filter:saturate(.92);transition:transform .5s ease,filter .5s ease;
+}
+.photo-wrap:hover .photo-img-box img{transform:scale(1.04);filter:saturate(1.1);}
+
+/* Floating badges */
+.fbadge{
+  position:absolute;z-index:3;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(16px);
+  border:1px solid var(--border);border-radius:14px;
+  padding:.6rem .9rem;font-size:.76rem;font-weight:500;
+  box-shadow:0 8px 28px rgba(45,74,62,.12);white-space:nowrap;
+}
+.fb1{top:-30px;right:-40px;animation:fbf1 4.5s ease-in-out infinite;}
+.fb2{bottom:60px;left:-44px;animation:fbf2 5.5s ease-in-out infinite;}
+.fb3{bottom:-28px;right:-10px;animation:fbf1 6s 1s ease-in-out infinite;}
+@keyframes fbf1{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes fbf2{0%,100%{transform:translateY(0);}50%{transform:translateY(9px);}}
+.fbi{font-size:1.15rem;display:block;margin-bottom:.18rem;}
+.fbl{color:var(--muted);font-size:.68rem;display:block;}
+.fbv{color:var(--moss);font-weight:700;font-size:.8rem;}
+
+/* Scroll cue */
+.scroll-cue{
+  position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  color:var(--muted);font-size:.7rem;letter-spacing:2px;text-transform:uppercase;
+  animation:fup .8s 1.3s both;
+}
+.scl{width:1px;height:44px;background:linear-gradient(to bottom,var(--muted),transparent);
+  animation:scla 2s ease-in-out infinite;}
+@keyframes scla{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+/* ── ABOUT ── */
+.about-wrap{
+  width:100%;background:var(--paper);
+  padding:6rem 5%;
+}
+.about-grid{
+  width:100%;max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:1.15fr 1fr;
+  gap:5rem;align-items:start;
+}
+.about-text p{color:var(--muted);font-size:1rem;line-height:1.9;margin-bottom:1.1rem;}
+.about-text p strong{color:var(--ink);font-weight:500;}
+.hl{color:var(--moss);font-weight:500;background:rgba(74,124,111,.08);padding:.08rem .35rem;border-radius:4px;}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.8rem;padding-top:2.8rem;border-top:1px solid var(--border);}
+.stat-item{text-align:center;}
+.stat-n{
+  font-family:'Playfair Display',serif;font-weight:800;font-size:2.8rem;
+  letter-spacing:-.5px;line-height:1;display:block;
+  background:linear-gradient(135deg,var(--moss),var(--sage));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-l{font-size:.76rem;color:var(--muted);font-weight:500;margin-top:.3rem;}
+.info-cards{display:flex;flex-direction:column;gap:.9rem;}
+.icard{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem;
+  backdrop-filter:blur(8px);transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.icard:hover{transform:translateX(5px);box-shadow:var(--shadow);border-color:rgba(45,74,62,.22);}
+.ic-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;}
+.ic-moss{background:rgba(45,74,62,.08);}
+.ic-gold{background:rgba(201,168,76,.1);}
+.ic-mint{background:rgba(126,200,176,.1);}
+.ict-l{font-size:.68rem;color:var(--muted);font-weight:500;letter-spacing:1px;text-transform:uppercase;}
+.ict-v{font-size:.92rem;font-weight:600;color:var(--ink);margin-top:.12rem;}
+
+/* ── EDUCATION ── */
+.edu-wrap{width:100%;background:rgba(45,74,62,.03);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:6rem 5%;}
+.edu-inner{width:100%;max-width:1160px;margin:0 auto;}
+.edu-tl{position:relative;padding-left:1.8rem;}
+.edu-tl::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--moss),var(--mint),transparent);}
+.edu-entry{position:relative;padding:0 0 2.8rem 2.4rem;}
+.edu-entry:last-child{padding-bottom:0;}
+.edu-dot{
+  position:absolute;left:-1.8rem;top:5px;
+  width:14px;height:14px;border-radius:50%;background:var(--moss);
+  border:2.5px solid var(--paper);box-shadow:0 0 0 3px rgba(45,74,62,.14);
+  transform:translateX(50%);transition:transform .28s,box-shadow .28s;
+}
+.edu-entry:hover .edu-dot{transform:translateX(50%) scale(1.35);box-shadow:0 0 0 6px rgba(45,74,62,.09);}
+.edu-pill{
+  display:inline-block;padding:.2rem .75rem;border-radius:100px;
+  font-size:.68rem;font-weight:600;letter-spacing:1px;
+  background:rgba(45,74,62,.07);color:var(--sage);margin-bottom:.75rem;
+}
+.edu-card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:1.8rem 2rem;backdrop-filter:blur(10px);
+  transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.edu-card:hover{transform:translateY(-4px);box-shadow:0 16px 44px rgba(45,74,62,.1);border-color:rgba(45,74,62,.2);}
+.edu-deg{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:.28rem;}
+.edu-sch{color:var(--sage);font-size:.88rem;font-weight:500;margin-bottom:.9rem;}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.9rem;}
+.gchip{
+  padding:.38rem .55rem;border-radius:9px;
+  background:rgba(45,74,62,.05);border:1px solid rgba(45,74,62,.07);
+  font-size:.74rem;display:flex;justify-content:space-between;align-items:center;
+  transition:background .2s;
+}
+.gchip:hover{background:rgba(45,74,62,.09);}
+.gsub{color:var(--muted);}
+.ga{color:var(--moss);font-weight:700;} .gb{color:var(--sage);font-weight:700;}
+.gc{color:var(--gold);font-weight:700;} .gp{color:#8b5cf6;font-weight:700;}
+.etags{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.9rem;}
+.etag{padding:.25rem .75rem;border-radius:8px;font-size:.7rem;font-weight:600;}
+.et-g{background:rgba(45,74,62,.07);color:var(--sage);border:1px solid rgba(45,74,62,.1);}
+.et-go{background:rgba(201,168,76,.08);color:var(--gold);border:1px solid rgba(201,168,76,.18);}
+.et-p{background:rgba(139,92,246,.08);color:#8b5cf6;border:1px solid rgba(139,92,246,.18);}
+.et-b{background:rgba(34,211,238,.08);color:#06b6d4;border:1px solid rgba(34,211,238,.18);}
+
+/* ── SKILLS (dark) ── */
+.sk-wrap{width:100%;background:var(--ink);padding:6rem 5%;}
+.sk-inner{width:100%;max-width:1160px;margin:0 auto;}
+.sk-wrap .sec-label{color:var(--mint);}
+.sk-wrap .sec-label::before{background:var(--mint);}
+.sk-wrap h2.sec-title{color:#e5ede9;}
+.sk-wrap h2.sec-title em{background:linear-gradient(135deg,var(--mint),var(--glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:3rem;}
+.sk-block{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:22px;padding:1.8rem;
+  transition:transform .28s,border-color .28s;
+}
+.sk-block:hover{transform:translateY(-4px);border-color:rgba(126,200,176,.22);}
+.sk-head{display:flex;align-items:center;gap:.7rem;margin-bottom:1.3rem;}
+.sk-ico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;background:rgba(126,200,176,.09);border:1px solid rgba(126,200,176,.14);}
+.sk-ttl{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.95rem;color:#d4e8df;}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;}
+.chip{
+  padding:.42rem .88rem;border-radius:10px;font-size:.78rem;font-weight:500;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  color:rgba(229,237,233,.72);cursor:default;transition:all .22s;position:relative;overflow:hidden;
+}
+.chip::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(126,200,176,.1),rgba(45,74,62,.15));opacity:0;transition:opacity .22s;}
+.chip:hover{color:#d4e8df;border-color:rgba(126,200,176,.28);transform:translateY(-2px);}
+.chip:hover::before{opacity:1;}
+
+/* ── ACTIVITIES ── */
+.act-wrap{width:100%;background:var(--paper);padding:6rem 5%;}
+.act-inner{width:100%;max-width:1160px;margin:0 auto;}
+.act-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:3rem;}
+.act-card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:1.7rem 1rem;text-align:center;
+  transition:all .32s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+}
+.act-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--moss),var(--mint));
+  transform:scaleX(0);transition:transform .3s;transform-origin:left;
+}
+.act-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 18px 44px rgba(45,74,62,.14);border-color:rgba(45,74,62,.2);}
+.act-card:hover::after{transform:scaleX(1);}
+.aico{font-size:2.2rem;display:block;margin-bottom:.7rem;transition:transform .3s;}
+.act-card:hover .aico{transform:scale(1.18) rotate(-6deg);}
+.anm{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.82rem;color:var(--ink);margin-bottom:.2rem;}
+.asub{font-size:.7rem;color:var(--muted);}
+
+/* ── CONTACT (dark) ── */
+.ct-wrap{width:100%;background:var(--ink);padding:6rem 5%;}
+.ct-inner{width:100%;max-width:1160px;margin:0 auto;}
+.ct-wrap .sec-label{color:var(--mint);}
+.ct-wrap .sec-label::before{background:var(--mint);}
+.ct-wrap h2.sec-title{color:#e5ede9;}
+.ct-wrap h2.sec-title em{background:linear-gradient(135deg,var(--mint),var(--glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ct-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:start;margin-top:3rem;}
+.ct-para{color:rgba(229,237,233,.55);font-size:.95rem;line-height:1.85;margin-bottom:2rem;}
+.ct-cards{display:flex;flex-direction:column;gap:.8rem;}
+.ctcard{
+  display:flex;align-items:center;gap:.9rem;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;padding:1.1rem 1.3rem;transition:all .28s;
+}
+.ctcard:hover{background:rgba(126,200,176,.07);border-color:rgba(126,200,176,.18);transform:translateX(5px);}
+.ctc-ico{width:40px;height:40px;border-radius:11px;font-size:1.05rem;display:flex;align-items:center;justify-content:center;background:rgba(126,200,176,.08);border:1px solid rgba(126,200,176,.12);flex-shrink:0;}
+.ctc-l{font-size:.67rem;color:rgba(229,237,233,.38);letter-spacing:1px;text-transform:uppercase;}
+.ctc-v{font-size:.88rem;font-weight:500;color:rgba(229,237,233,.82);margin-top:.12rem;}
+.ct-right{display:flex;flex-direction:column;align-items:stretch;gap:1.2rem;}
+.avail{
+  display:flex;align-items:center;justify-content:center;gap:.65rem;
+  padding:.75rem 1.3rem;border-radius:100px;
+  background:rgba(126,200,176,.06);border:1px solid rgba(126,200,176,.14);
+  font-size:.78rem;color:rgba(229,237,233,.65);
+}
+.avdot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pdot 1.6s infinite;}
+.cta-btn{
+  width:100%;padding:1.1rem 2rem;border-radius:14px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.4px;
+  text-decoration:none;text-align:center;border:none;cursor:pointer;
+  transition:all .28s;position:relative;overflow:hidden;
+}
+.cta-btn span{position:relative;z-index:1;}
+.cta-primary{background:linear-gradient(135deg,var(--moss),var(--sage));color:#fff;}
+.cta-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--mint),var(--moss));opacity:0;transition:opacity .28s;}
+.cta-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(45,74,62,.4);}
+.cta-primary:hover::after{opacity:1;}
+.cta-sec{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(229,237,233,.8);}
+.cta-sec:hover{background:rgba(255,255,255,.09);transform:translateY(-2px);}
+
+/* ── SECTION HEADERS ── */
+.sec-hd{margin-bottom:3.5rem;}
+.sec-label{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.7rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:var(--sage);margin-bottom:.8rem;
+}
+.sec-label::before{content:'';width:22px;height:1px;background:var(--sage);}
+h2.sec-title{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:clamp(1.9rem,3.2vw,2.8rem);letter-spacing:-.5px;color:var(--ink);
+  line-height:1.12;
+}
+h2.sec-title em{
+  font-style:italic;font-weight:700;
+  background:linear-gradient(135deg,var(--moss),var(--mint));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ── FOOTER ── */
+footer{width:100%;background:var(--ink);text-align:center;
+  padding:2rem 5%;border-top:1px solid rgba(255,255,255,.05);
+  color:rgba(229,237,233,.28);font-size:.78rem;}
+footer strong{color:var(--mint);}
+
+/* ── SCROLL REVEAL ── */
+.sr{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease;}
+.sr.sl{transform:translateX(-32px);}
+.sr.sr{transform:translateX(32px);}
+.sr.vis{opacity:1;transform:none;}
+.stag>*{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+.stag.vis>*{opacity:1;transform:none;}
+.stag.vis>*:nth-child(1){transition-delay:.04s;} .stag.vis>*:nth-child(2){transition-delay:.11s;}
+.stag.vis>*:nth-child(3){transition-delay:.18s;} .stag.vis>*:nth-child(4){transition-delay:.25s;}
+.stag.vis>*:nth-child(5){transition-delay:.32s;} .stag.vis>*:nth-child(6){transition-delay:.39s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem;text-align:center;}
+  .hero-bio{margin-left:auto;margin-right:auto;}
+  .hero-btns{justify-content:center;}
+  .hero-right{order:-1;padding:50px 60px;}
+  .photo-wrap{width:240px;height:300px;}
+  .about-grid{grid-template-columns:1fr;}
+  .ct-grid{grid-template-columns:1fr;gap:3rem;}
+  .act-grid{grid-template-columns:repeat(3,1fr);}
+  .sk-grid{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .nav-links{display:none;}
+  .hero-name{font-size:2.2rem;}
+  .hero-right{padding:45px 55px;}
+  .photo-wrap{width:200px;height:250px;}
+  .act-grid{grid-template-columns:1fr 1fr;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .gg{grid-template-columns:1fr 1fr;}
+}
+</style>
 </head>
 <body>
-  <h1>Hello, this is my portfolio</h1>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- ── NAVBAR ── -->
+<nav id="nav">
+  <div class="nav-brand"><div class="dot"></div>DTB Mannapperuma</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-blobs">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+  <div class="hero-dots"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="eyebrow"><div class="eyebrow-dot"></div>Biotechnology Undergraduate &middot; SLIIT</div>
+      <h1 class="hero-name">
+        <span class="l1"><span>Dhanusha Mannapperuma</span></span>
+      </h1>
+      <p class="hero-bio">Motivated science student with hands-on laboratory experience, passionate about biotechnology and eager to contribute to research environments and grow as a lab professional.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-moss">Get in Touch &rarr;</a>
+        <a href="#education" class="btn btn-outline">View Education</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="photo-wrap">
+        <div class="photo-img-box">
+          <img src="dp.jpg" alt="Dhanusha Mannapperuma"/>
+        </div>
+        <div class="fbadge fb1">
+          <span class="fbi">&#127979;</span>
+          <span class="fbl">Currently At</span>
+          <span class="fbv">SLIIT University</span>
+        </div>
+        <div class="fbadge fb2">
+          <span class="fbi">&#128300;</span>
+          <span class="fbl">Specialisation</span>
+          <span class="fbv">Biotechnology</span>
+        </div>
+        <div class="fbadge fb3">
+          <span class="fbi">&#128205;</span>
+          <span class="fbl">Based In</span>
+          <span class="fbv">Kurunegala, SL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><div class="scl"></div>Scroll</div>
+</section>
+
+<!-- ── ABOUT ── -->
+<div class="about-wrap" id="about">
+  <div class="sec-hd sr" style="max-width:1160px;margin:0 auto 3.5rem;">
+    <div class="sec-label">Who I Am</div>
+    <h2 class="sec-title">A Story of <em>Curiosity</em><br/>&#38; Science</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text sr sl">
+      <p>I am <strong>Dhanusha Tharaka Bandara Mannapperuma</strong>, a first-year BSc (Hons) Biotechnology undergraduate at SLIIT, Sri Lanka. My scientific journey began at <span class="hl">Dharmaraja College, Kandy</span> — one of the country's most distinguished institutions.</p>
+      <p>Through my A/L studies, I developed <strong>practical laboratory skills</strong> including microscopy, titrations, pipetting, and proper chemical handling. I am now actively seeking opportunities as a <span class="hl">Lab Assistant</span> to apply and expand these skills in a professional setting.</p>
+      <p>Beyond the lab, I am driven by genuine <strong>curiosity about the world</strong> — from robotics and computing to astronomy and aviation. I am a fast learner, well-organised, and deeply committed to contributing to any team I join.</p>
+      <div class="stats-row stag">
+        <div class="stat-item"><span class="stat-n" data-target="7">7</span><div class="stat-l">A Grades at O/L</div></div>
+        <div class="stat-item"><span class="stat-n" data-target="5">5</span><div class="stat-l">Clubs &#38; Societies</div></div>
+        <div class="stat-item"><span class="stat-n" data-target="2">2</span><div class="stat-l">Languages Spoken</div></div>
+      </div>
+    </div>
+    <div class="info-cards stag sr">
+      <div class="icard"><div class="ic-icon ic-moss">&#127979;</div><div><div class="ict-l">Current Degree</div><div class="ict-v">BSc (Hons) Biotechnology</div></div></div>
+      <div class="icard"><div class="ic-icon ic-moss">&#127979;</div><div><div class="ict-l">University</div><div class="ict-v">SLIIT, Sri Lanka</div></div></div>
+      <div class="icard"><div class="ic-icon ic-gold">&#127942;</div><div><div class="ict-l">School</div><div class="ict-v">Dharmaraja College, Kandy</div></div></div>
+      <div class="icard"><div class="ic-icon ic-mint">&#128197;</div><div><div class="ict-l">Date of Birth</div><div class="ict-v">03 May 2001</div></div></div>
+      <div class="icard"><div class="ic-icon ic-mint">&#128205;</div><div><div class="ict-l">Location</div><div class="ict-v">Kurunegala, Sri Lanka</div></div></div>
+      <div class="icard"><div class="ic-icon ic-moss">&#127760;</div><div><div class="ict-l">Languages</div><div class="ict-v">Sinhala &middot; English</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── EDUCATION ── -->
+<div class="edu-wrap" id="education">
+  <div class="edu-inner">
+    <div class="sec-hd sr">
+      <div class="sec-label">Academic Journey</div>
+      <h2 class="sec-title">Education &#38;<br/><em>Qualifications</em></h2>
+    </div>
+    <div class="edu-tl">
+
+      <div class="edu-entry sr">
+        <div class="edu-dot"></div>
+        <div class="edu-pill">2024 &ndash; Present</div>
+        <div class="edu-card">
+          <div class="edu-deg">BSc (Hons) in Biotechnology</div>
+          <div class="edu-sch">SLIIT &mdash; Sri Lanka Institute of Information Technology</div>
+          <div class="etags"><span class="etag et-g">Undergraduate</span><span class="etag et-g">First Year</span><span class="etag et-p">In Progress</span></div>
+        </div>
+      </div>
+
+      <div class="edu-entry sr">
+        <div class="edu-dot"></div>
+        <div class="edu-pill">Jan 2025 &ndash; Jul 2025</div>
+        <div class="edu-card">
+          <div class="edu-deg">Certificate Course in Computer Science</div>
+          <div class="edu-sch">National Institute of Business Management (NIBM)</div>
+          <div class="etags"><span class="etag et-g">Certificate</span><span class="etag et-b">Computing</span><span class="etag et-p">In Progress</span></div>
+        </div>
+      </div>
+
+      <div class="edu-entry sr">
+        <div class="edu-dot"></div>
+        <div class="edu-pill">2024</div>
+        <div class="edu-card">
+          <div class="edu-deg">GCE Advanced Level Examination</div>
+          <div class="edu-sch">Dharmaraja College, Kandy &mdash; Science Stream</div>
+          <div class="gg">
+            <div class="gchip"><span class="gsub">Chemistry</span><span class="gp">S</span></div>
+            <div class="gchip"><span class="gsub">Physics</span><span class="gp">S</span></div>
+            <div class="gchip"><span class="gsub">Biology</span><span class="gp">S</span></div>
+            <div class="gchip" style="grid-column:span 3"><span class="gsub">General English</span><span class="gb">B</span></div>
+          </div>
+          <div class="etags" style="margin-top:.9rem"><span class="etag et-g">Sciences</span><span class="etag et-p">3 S-Passes</span></div>
+        </div>
+      </div>
+
+      <div class="edu-entry sr">
+        <div class="edu-dot" style="background:var(--gold)"></div>
+        <div class="edu-pill">2017</div>
+        <div class="edu-card">
+          <div class="edu-deg">GCE Ordinary Level &mdash; English Medium</div>
+          <div class="edu-sch">Dharmaraja College, Kandy</div>
+          <div class="gg">
+            <div class="gchip"><span class="gsub">English</span><span class="ga">A</span></div>
+            <div class="gchip"><span class="gsub">Mathematics</span><span class="ga">A</span></div>
+            <div class="gchip"><span class="gsub">Sinhala</span><span class="ga">A</span></div>
+            <div class="gchip"><span class="gsub">Buddhism</span><span class="ga">A</span></div>
+            <div class="gchip"><span class="gsub">Health</span><span class="ga">A</span></div>
+            <div class="gchip"><span class="gsub">History</span><span class="ga">A</span></div>
+            <div class="gchip"><span class="gsub">Sinhala Lit.</span><span class="ga">A</span></div>
+            <div class="gchip"><span class="gsub">Science</span><span class="gc">C</span></div>
+            <div class="gchip"><span class="gsub">Business</span><span class="gc">C</span></div>
+          </div>
+          <div class="etags" style="margin-top:.9rem"><span class="etag et-go">7 A Grades</span><span class="etag et-g">English Medium</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── SKILLS ── -->
+<div class="sk-wrap" id="skills">
+  <div class="sk-inner">
+    <div class="sec-hd sr">
+      <div class="sec-label">Capabilities</div>
+      <h2 class="sec-title">Skills &#38;<br/><em>Expertise</em></h2>
+    </div>
+    <div class="sk-grid stag">
+      <div class="sk-block">
+        <div class="sk-head"><div class="sk-ico">&#128300;</div><div class="sk-ttl">Laboratory Skills</div></div>
+        <div class="chips">
+          <span class="chip">Microscopy</span><span class="chip">Pipetting</span><span class="chip">Burettes</span>
+          <span class="chip">Titrations</span><span class="chip">Chemical Handling</span>
+          <span class="chip">Lab Safety Protocols</span><span class="chip">Biology Techniques</span>
+          <span class="chip">Chemistry Practicals</span>
+        </div>
+      </div>
+      <div class="sk-block">
+        <div class="sk-head"><div class="sk-ico">&#129309;</div><div class="sk-ttl">Professional Skills</div></div>
+        <div class="chips">
+          <span class="chip">Communication</span><span class="chip">Teamwork</span>
+          <span class="chip">Fast Learner</span><span class="chip">Management</span>
+          <span class="chip">Well-Organised</span><span class="chip">Responsibility</span>
+          <span class="chip">Attention to Detail</span><span class="chip">Time Management</span>
+        </div>
+      </div>
+      <div class="sk-block">
+        <div class="sk-head"><div class="sk-ico">&#128218;</div><div class="sk-ttl">Academic Knowledge</div></div>
+        <div class="chips">
+          <span class="chip">Biology</span><span class="chip">Chemistry</span><span class="chip">Physics</span>
+          <span class="chip">Mathematics</span><span class="chip">Biotechnology Fundamentals</span>
+          <span class="chip">Scientific Method</span>
+        </div>
+      </div>
+      <div class="sk-block">
+        <div class="sk-head"><div class="sk-ico">&#128187;</div><div class="sk-ttl">Technology &#38; Computing</div></div>
+        <div class="chips">
+          <span class="chip">Computer Science (NIBM)</span><span class="chip">IT Fundamentals</span>
+          <span class="chip">Robotics</span><span class="chip">Microsoft Office</span>
+          <span class="chip">Data Recording</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ACTIVITIES ── -->
+<div class="act-wrap" id="activities">
+  <div class="act-inner">
+    <div class="sec-hd sr">
+      <div class="sec-label">Beyond The Lab</div>
+      <h2 class="sec-title">Extracurricular<br/><em>Activities</em></h2>
+    </div>
+    <div class="act-grid stag">
+      <div class="act-card"><span class="aico">&#128300;</span><div class="anm">Science Society</div><div class="asub">Dharmaraja College</div></div>
+      <div class="act-card"><span class="aico">&#129302;</span><div class="anm">Robotics Club</div><div class="asub">Dharmaraja College</div></div>
+      <div class="act-card"><span class="aico">&#128187;</span><div class="anm">IT Club</div><div class="asub">Dharmaraja College</div></div>
+      <div class="act-card"><span class="aico">&#127756;</span><div class="anm">Astronomical Society</div><div class="asub">Dharmaraja College</div></div>
+      <div class="act-card"><span class="aico">&#9992;&#65039;</span><div class="anm">Aviation Society</div><div class="asub">Dharmaraja College</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONTACT ── -->
+<div class="ct-wrap" id="contact">
+  <div class="ct-inner">
+    <div class="sec-hd sr">
+      <div class="sec-label">Let's Connect</div>
+      <h2 class="sec-title">Open to <em>Opportunities</em><br/>&#38; Collaborations</h2>
+    </div>
+    <div class="ct-grid">
+      <div class="sr sl">
+        <p class="ct-para">I am actively looking for lab assistant roles, internships, and any opportunity to gain hands-on experience in a professional scientific environment. If you think I would be a good fit, I would love to hear from you.</p>
+        <div class="ct-cards">
+          <div class="ctcard"><div class="ctc-ico">&#128231;</div><div><div class="ctc-l">Email</div><div class="ctc-v">mmdtbm@gmail.com</div></div></div>
+          <div class="ctcard"><div class="ctc-ico">&#128242;</div><div><div class="ctc-l">Phone</div><div class="ctc-v">+94 769 702 145</div></div></div>
+          <div class="ctcard"><div class="ctc-ico">&#128205;</div><div><div class="ctc-l">Address</div><div class="ctc-v">No 153, 6th Lane, Mahakeliya, Kurunegala</div></div></div>
+        </div>
+      </div>
+      <div class="ct-right sr">
+        <div class="avail"><div class="avdot"></div>Currently Available for Opportunities</div>
+        <a href="mailto:mmdtbm@gmail.com" class="cta-btn cta-primary"><span>&#9993;&#65039; &nbsp;Send Me an Email</span></a>
+        <a href="tel:+94769702145" class="cta-btn cta-sec"><span>&#128222; &nbsp;Call Me</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>Crafted for <strong>Dhanusha Tharaka Bandara Mannapperuma</strong> &nbsp;&middot;&nbsp; BSc (Hons) Biotechnology &middot; SLIIT &middot; 2025</p>
+</footer>
+
+<script>
+/* Cursor */
+const c=document.getElementById('cur'),r=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.act-card,.edu-card,.icard,.chip').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{c.style.width='5px';c.style.height='5px';r.style.width='55px';r.style.height='55px';r.style.opacity='.25';});
+  el.addEventListener('mouseleave',()=>{c.style.width='10px';c.style.height='10px';r.style.width='38px';r.style.height='38px';r.style.opacity='.55';});
+});
+
+/* Navbar scroll */
+const nb=document.getElementById('nav');
+window.addEventListener('scroll',()=>nb.classList.toggle('scrolled',scrollY>70));
+
+/* Scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}
+}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.sr,.stag').forEach(el=>io.observe(el));
+
+/* Counter animation */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  const t=parseInt(e.target.dataset.target||e.target.textContent);
+  if(isNaN(t))return;
+  let v=0;const step=t/36;
+  const iv=setInterval(()=>{v+=step;if(v>=t){e.target.textContent=t;clearInterval(iv);}else e.target.textContent=Math.floor(v);},28);
+  cio.unobserve(e.target);
+}),{threshold:.6});
+document.querySelectorAll('.stat-n').forEach(el=>cio.observe(el));
+</script>
 </body>
 </html>
